@@ -1,0 +1,71 @@
+# ========================
+# WordPress - Archivos sensibles
+# ========================
+wp-config.php
+wp-config-local.php
+.env
+.env.*
+
+# ========================
+# Uploads y contenido generado
+# ========================
+wp-content/uploads/
+wp-content/upgrade/
+wp-content/backup*/
+wp-content/backups/
+wp-content/cache/
+wp-content/caches/
+wp-content/wp-cache/
+wp-content/advanced-cache.php
+wp-content/object-cache.php
+wp-content/db.php
+wp-content/debug.log
+
+# ========================
+# Plugins y temas (opcional - ver nota abajo)
+# ========================
+# Si solo quieres versionar tus propios plugins/temas, descomenta estas líneas:
+# wp-content/plugins/*
+# !wp-content/plugins/tu-plugin-personalizado/
+# wp-content/themes/*
+# !wp-content/themes/tu-tema-personalizado/
+
+# ========================
+# Archivos temporales y del sistema
+# ========================
+# *.log
+*.sql
+*.sql.gz
+*.tar.gz
+*.zip
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# ========================
+# Dependencias
+# ========================
+node_modules/
+vendor/
+bower_components/
+npm-debug.log*
+yarn-error.log
+
+# ========================
+# IDEs y editores
+# ========================
+.idea/
+.vscode/
+*.sublime-project
+*.sublime-workspace
+.project
+.settings/
+
+# ========================
+# Otros
+# ========================
+.htaccess
+robots.txt
+sitemap*.xml

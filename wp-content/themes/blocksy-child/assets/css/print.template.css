@@ -1,0 +1,704 @@
+@page {
+	size: auto;
+	margin-top: 2cm;
+	margin-bottom: 2cm
+}
+
+@page :empty {
+	display: none
+}
+
+@page :blank {
+	display: none;
+	margin: 0 0 0 100%
+}
+
+@page :left {
+	margin-left: 2cm;
+	margin-right: 2cm;
+
+	p {
+		text-align: left
+	}
+
+	@bottom-left {
+		content: counter(page) " / " counter(pages)
+	}
+}
+
+@page :right {
+	margin-left: 2cm;
+	margin-right: 2cm;
+
+	p {
+		text-align: right !important
+	}
+
+	@bottom-right {
+		content: counter(page) " / " counter(pages)
+	}
+}
+
+@page rotada {
+	size: landscape
+}
+
+@media print {
+
+	body,
+	html {
+		height: 100%
+	}
+
+	body {
+		background: transparent;
+		overflow-x: hidden
+	}
+
+	body a,
+	body abbr,
+	body address,
+	body area,
+	body article,
+	body aside,
+	body audio,
+	body b,
+	body bdi,
+	body bdo,
+	body blockquote,
+	body body,
+	body br,
+	body button,
+	body canvas,
+	body caption,
+	body cite,
+	body code,
+	body col,
+	body colgroup,
+	body command,
+	body data,
+	body datalist,
+	body dd,
+	body del,
+	body details,
+	body dfn,
+	body dl,
+	body dt,
+	body em,
+	body embed,
+	body fieldset,
+	body figcaption,
+	body figure,
+	body footer,
+	body form,
+	body h1,
+	body h2,
+	body h3,
+	body h4,
+	body h5,
+	body h6,
+	body header,
+	body hr,
+	body html,
+	body i,
+	body iframe,
+	body img,
+	body input,
+	body ins,
+	body kbd,
+	body keygen,
+	body label,
+	body legend,
+	body li,
+	body main,
+	body map,
+	body mark,
+	body math,
+	body menu,
+	body meter,
+	body nav,
+	body object,
+	body ol,
+	body optgroup,
+	body option,
+	body output,
+	body p,
+	body param,
+	body pre,
+	body progress,
+	body q,
+	body rp,
+	body rt,
+	body ruby,
+	body s,
+	body samp,
+	body section,
+	body select,
+	body small,
+	body source,
+	body span,
+	body strong,
+	body sub,
+	body summary,
+	body sup,
+	body svg,
+	body table,
+	body tbody,
+	body td,
+	body textarea,
+	body tfoot,
+	body th,
+	body thead,
+	body time,
+	body tr,
+	body track,
+	body u,
+	body var,
+	body video,
+	body wbr {
+		float: none;
+		margin: 0;
+		padding: 0;
+		border: 0;
+		outline: 0;
+		font-style: inherit;
+		vertical-align: baseline;
+		background-color: inherit;
+		color: inherit;
+		-webkit-print-color-adjust: exact;
+		print-color-adjust: exact;
+		transition: none;
+		-moz-transition: none;
+		-webkit-transition: none;
+		text-shadow: none !important;
+		-ms-filter: none !important;
+		filter: none !important;
+		box-shadow: none !important
+	}
+
+	body #left-sidebar,
+	body #right-sidebar,
+	body>address.cross-center,
+	body>header,
+	body>nav,
+	body div[role=group].portada,
+	body footer.footer,
+	body nav.Ofertas,
+	body nav.wpsight-pagination {
+		display: none
+	}
+
+	body div.textarea p,
+	body h1,
+	body h2,
+	body h3,
+	body h4,
+	body h5,
+	body h6,
+	body p {
+		padding: 0;
+		margin-bottom: 1em
+	}
+
+	body .listing-details,
+	body .listing-info,
+	body article {
+		padding: 0 !important
+	}
+
+	body .miniaturas,
+	body .modal,
+	body .xou-gallery {
+		display: none !important
+	}
+
+	body .wpsight-listings-sc>header {
+		display: none
+	}
+
+	body .wpsight-listings li[id^=listing],
+	body .xou-ofertas li[id^=listing] {
+		position: relative;
+		width: 49% !important;
+		min-height: 100vh;
+		max-height: 100vh;
+		padding: 1em !important;
+		border: 1px solid hsla(0, 0%, 40%, .1)
+	}
+
+	body .wpsight-listings li[id^=listing]:nth-of-type(2n),
+	body .xou-ofertas li[id^=listing]:nth-of-type(2n) {
+		margin-left: 1%
+	}
+
+	body .wpsight-listings li[id^=listing] article.listing,
+	body .xou-ofertas li[id^=listing] article.listing {
+		position: static;
+		margin: 0
+	}
+
+	body .wpsight-listings li[id^=listing] article.listing a.link-full,
+	body .xou-ofertas li[id^=listing] article.listing a.link-full {
+		display: none
+	}
+
+	body .wpsight-listings .listing-print-agent,
+	body .xou-ofertas .listing-print-agent {
+		width: calc(99% - 2em);
+		display: flex;
+		position: absolute;
+		bottom: 0;
+		margin-bottom: 1em
+	}
+
+	body .wpsight-listings .listing-print-agent .alignleft,
+	body .xou-ofertas .listing-print-agent .alignleft {
+		margin: 0;
+		width: 80%
+	}
+
+	body .wpsight-listings .listing-print-agent .alignleft img,
+	body .wpsight-listings .listing-print-agent .alignleft p,
+	body .xou-ofertas .listing-print-agent .alignleft img,
+	body .xou-ofertas .listing-print-agent .alignleft p {
+		margin: 0;
+		padding: 0
+	}
+
+	body .wpsight-listings .listing-print-agent .alignleft p,
+	body .xou-ofertas .listing-print-agent .alignleft p {
+		padding-left: 1em;
+		font-size: x-small
+	}
+
+	body .wpsight-listings .listing-print-agent .alignright,
+	body .xou-ofertas .listing-print-agent .alignright {
+		margin: 0;
+		position: relative;
+		width: 20%
+	}
+
+	body .wpsight-listings .listing-print-agent .alignright img,
+	body .xou-ofertas .listing-print-agent .alignright img {
+		width: 100%
+	}
+
+	body.single-listing article.oferta {
+		display: block
+	}
+
+	body.single-listing article.oferta article.listing-description ul,
+	body.single-listing article.oferta section.wpsight-listing-section-location,
+	body.single-listing article.oferta ul.listing-info {
+		page-break-inside: avoid
+	}
+
+	body.single-listing article.oferta>header {
+		display: block;
+		margin: 0;
+		min-height: 1em
+	}
+
+	body.single-listing article.oferta>header h3,
+	body.single-listing article.oferta>header h4 {
+		margin-bottom: 1em;
+		text-align: left
+	}
+
+	body.single-listing article.oferta>header nav {
+		display: none
+	}
+
+	body.single-listing article.oferta a {
+		font-weight: 400
+	}
+
+	body.single-listing article.oferta img {
+		max-width: 100%;
+		height: auto
+	}
+
+	body.single-listing article.oferta ul {
+		list-style: disc inside;
+		padding-left: 1em
+	}
+
+	body.single-listing article.oferta ul.listing-info {
+		list-style: none;
+		padding: 0;
+		border-bottom: 1px solid hsla(0, 0%, 40%, .1)
+	}
+
+	body.single-listing article.oferta .wpsight-listing-thumbnail,
+	body.single-listing article.oferta .wpsight-listing-thumbnail img,
+	body.single-listing article.oferta div.diestra,
+	body.single-listing article.oferta div.siniestra {
+		width: 100%
+	}
+
+	body.single-listing article.oferta div.siniestra>figure {
+		padding: 0
+	}
+
+	body.single-listing article.oferta>div.diestra ul.listing-info {
+		background: transparent
+	}
+
+	body.single-listing article.oferta>div.diestra ul.listing-info li,
+	body.single-listing article.oferta>div.diestra ul.listing-info li span {
+		color: #666
+	}
+
+	body.single-listing article.oferta>div.diestra ul.listing-info li.precio,
+	body.single-listing article.oferta>div.diestra ul.listing-info li.ref {
+		font-weight: 700
+	}
+
+	body.single-listing article.oferta>div.diestra ul.listing-info li.precio .listing-price-value {
+		font-size: xx-large;
+		margin-right: .25em
+	}
+
+	body.single-listing article.oferta>div.diestra ul.listing-info li.precio .listing-price-symbol {
+		font-size: x-large
+	}
+
+	body.single-listing article.oferta>div.diestra ul.listing-info li.offer {
+		color: #fff
+	}
+
+	body.single-listing article.oferta>div.diestra ul.listing-details {
+		margin-right: -5%
+	}
+
+	body.single-listing article.oferta>div.diestra ul.listing-details .listing-details-detail {
+		width: 45%;
+		margin: 0;
+		margin-right: 5%;
+		float: left
+	}
+
+	body.single-listing article.oferta>div.diestra ul.listing-details .listing-details-detail.listing-details-18 {
+		width: 95%;
+		margin-top: -1px;
+		border-top: 1px solid hsla(0, 0%, 40%, .1)
+	}
+
+	body.single-listing article.oferta .listing-section-features a {
+		padding: .25em 1em;
+		margin-right: .5em;
+		background: #666;
+		color: #fff
+	}
+
+	body.single-listing article.oferta .wpsight-listing-section-location {
+		border: 1px solid hsla(0, 0%, 40%, .1)
+	}
+
+	body.single-listing article.oferta .listing-agent {
+		background: none;
+		margin-bottom: 0
+	}
+
+	body.single-listing article.oferta .listing-agent header {
+		justify-content: flex-start
+	}
+
+	body.single-listing article.oferta .listing-agent header h3,
+	body.single-listing article.oferta .listing-agent header i,
+	body.single-listing article.oferta .listing-agent header span {
+		color: #666
+	}
+
+	body.single-listing article.oferta .listing-agent header h3 {
+		display: flex;
+		flex-wrap: wrap;
+		font-size: medium
+	}
+
+	body.single-listing article.oferta .listing-agent header h3 i {
+		margin-left: .5em
+	}
+
+	body.single-listing article.oferta .listing-agent header figure {
+		width: 10%;
+		margin-right: 1em
+	}
+
+	body.single-listing article.oferta .listing-agent header h3 a {
+		width: 90%;
+		font-weight: 700;
+		text-align: left;
+		font-size: x-large
+	}
+
+	body.single-listing article.oferta .listing-agent>nav,
+	body.single-listing article.oferta .listing-agent section.form {
+		display: none
+	}
+
+	body.archive>header,
+	body.ofertas>header {
+		display: block
+	}
+
+	body.archive>address,
+	body.ofertas>address {
+		display: flex
+	}
+
+	body.archive>address,
+	body.archive>header,
+	body.ofertas>address,
+	body.ofertas>header {
+		top: -3.6rem;
+		height: 3.5rem
+	}
+
+	body.archive>header.figuradoble,
+	body.ofertas>header.figuradoble {
+		left: 0
+	}
+
+	body.archive>address,
+	body.archive>address a.icon-phone,
+	body.archive>address a:before,
+	body.ofertas>address,
+	body.ofertas>address a.icon-phone,
+	body.ofertas>address a:before {
+		color: #241773;
+		font-weight: 700;
+		font-family: Playfair Display, serif
+	}
+
+	body.archive article.oferta .break-after,
+	body.ofertas article.oferta .break-after {
+		position: relative;
+		display: block;
+		page-break-after: always
+	}
+
+	body.archive article.oferta .listing-details,
+	body.archive article.oferta .listing-info,
+	body.archive article.oferta .listing-section-features,
+	body.archive article.ofertas .wpsight-listing-teasers .wpsight-listing-teaser,
+	body.ofertas article.oferta .listing-details,
+	body.ofertas article.oferta .listing-info,
+	body.ofertas article.oferta .listing-section-features,
+	body.ofertas article.ofertas .wpsight-listing-teasers .wpsight-listing-teaser {
+		page-break-inside: avoid
+	}
+
+	body.archive article.ofertas li.wpsight-listing-teaser:nth-of-type(5n),
+	body.ofertas article.ofertas li.wpsight-listing-teaser:nth-of-type(5n) {
+		page-break-after: always
+	}
+
+	body.archive article.archive .wpsight-listing-teasers-sc.horizontal>header,
+	body.archive article.ofertas .wpsight-listing-teasers-sc.horizontal>header,
+	body.ofertas article.archive .wpsight-listing-teasers-sc.horizontal>header,
+	body.ofertas article.ofertas .wpsight-listing-teasers-sc.horizontal>header {
+		height: auto !important
+	}
+
+	body.archive article.archive .wpsight-listing-teasers-sc.horizontal>header .listings-sort select[name=listings-sort],
+	body.archive article.ofertas .wpsight-listing-teasers-sc.horizontal>header .listings-sort select[name=listings-sort],
+	body.ofertas article.archive .wpsight-listing-teasers-sc.horizontal>header .listings-sort select[name=listings-sort],
+	body.ofertas article.ofertas .wpsight-listing-teasers-sc.horizontal>header .listings-sort select[name=listings-sort] {
+		padding: 0 !important
+	}
+
+	body.archive article.archive .wpsight-listing-teaser,
+	body.archive article.ofertas .wpsight-listing-teaser,
+	body.ofertas article.archive .wpsight-listing-teaser,
+	body.ofertas article.ofertas .wpsight-listing-teaser {
+		background: none;
+		padding: 1em;
+		border: 1px solid hsla(0, 0%, 40%, .1)
+	}
+
+	body.archive article.archive article.teaser figure.background-teaser,
+	body.archive article.ofertas article.teaser figure.background-teaser,
+	body.ofertas article.archive article.teaser figure.background-teaser,
+	body.ofertas article.ofertas article.teaser figure.background-teaser {
+		width: 25%;
+		padding-top: 11.27769%
+	}
+
+	body.archive article.archive article.teaser div.diestra,
+	body.archive article.ofertas article.teaser div.diestra,
+	body.ofertas article.archive article.teaser div.diestra,
+	body.ofertas article.ofertas article.teaser div.diestra {
+		width: 72%
+	}
+
+	body.archive article.archive article.teaser div.diestra header,
+	body.archive article.ofertas article.teaser div.diestra header,
+	body.ofertas article.archive article.teaser div.diestra header,
+	body.ofertas article.ofertas article.teaser div.diestra header {
+		margin-bottom: 1em
+	}
+
+	body.archive article.archive article.teaser div.diestra .listing-precio,
+	body.archive article.ofertas article.teaser div.diestra .listing-precio,
+	body.ofertas article.archive article.teaser div.diestra .listing-precio,
+	body.ofertas article.ofertas article.teaser div.diestra .listing-precio {
+		margin-top: 1em
+	}
+
+	body.archive article.archive article.teaser div.diestra header,
+	body.archive article.ofertas article.teaser div.diestra header,
+	body.ofertas article.archive article.teaser div.diestra header,
+	body.ofertas article.ofertas article.teaser div.diestra header {
+		margin-bottom: .5em;
+		font-size: 15px
+	}
+
+	body.archive article.archive article.teaser div.diestra header p,
+	body.archive article.ofertas article.teaser div.diestra header p,
+	body.ofertas article.archive article.teaser div.diestra header p,
+	body.ofertas article.ofertas article.teaser div.diestra header p {
+		margin: 0
+	}
+
+	body.archive article.archive article.teaser div.diestra ul.listing-details,
+	body.archive article.archive article.teaser div.diestra ul.listing-details li,
+	body.archive article.ofertas article.teaser div.diestra ul.listing-details,
+	body.archive article.ofertas article.teaser div.diestra ul.listing-details li,
+	body.ofertas article.archive article.teaser div.diestra ul.listing-details,
+	body.ofertas article.archive article.teaser div.diestra ul.listing-details li,
+	body.ofertas article.ofertas article.teaser div.diestra ul.listing-details,
+	body.ofertas article.ofertas article.teaser div.diestra ul.listing-details li {
+		font-size: 10px
+	}
+
+	body.archive article.archive article.teaser div.diestra ul.listing-details li,
+	body.archive article.archive article.teaser div.diestra ul.listing-details li b,
+	body.archive article.ofertas article.teaser div.diestra ul.listing-details li,
+	body.archive article.ofertas article.teaser div.diestra ul.listing-details li b,
+	body.ofertas article.archive article.teaser div.diestra ul.listing-details li,
+	body.ofertas article.archive article.teaser div.diestra ul.listing-details li b,
+	body.ofertas article.ofertas article.teaser div.diestra ul.listing-details li,
+	body.ofertas article.ofertas article.teaser div.diestra ul.listing-details li b {
+		padding-right: .5em
+	}
+
+	body.archive article.archive article.teaser .precio,
+	body.archive article.ofertas article.teaser .precio,
+	body.ofertas article.archive article.teaser .precio,
+	body.ofertas article.ofertas article.teaser .precio {
+		font-weight: 700
+	}
+
+	body.archive article.archive article.teaser a.link-full,
+	body.archive article.ofertas article.teaser a.link-full,
+	body.contacto main.contacto section.form,
+	body.ofertas article.archive article.teaser a.link-full,
+	body.ofertas article.ofertas article.teaser a.link-full {
+		display: none
+	}
+
+	body.contacto main.contacto section.contacto-telefono {
+		display: flex;
+		flex-wrap: wrap;
+		padding: 0
+	}
+
+	body.contacto main.contacto section.contacto-telefono:before {
+		content: none
+	}
+
+	body.contacto main.contacto section.contacto-telefono>h3 {
+		width: 100%
+	}
+
+	body.contacto main.contacto section.contacto-telefono,
+	body.contacto main.contacto section.contacto-telefono a,
+	body.contacto main.contacto section.contacto-telefono h3,
+	body.contacto main.contacto section.contacto-telefono h4,
+	body.contacto main.contacto section.contacto-telefono li,
+	body.contacto main.contacto section.contacto-telefono ul {
+		background-color: transparent;
+		color: #666
+	}
+
+	body.contacto main.contacto section.contacto-telefono li a,
+	body.contacto main.contacto section.contacto-telefono li span {
+		font-weight: 400;
+		font-size: small
+	}
+
+	body.contacto main.contacto section.contacto-telefono>article {
+		width: 48%;
+		display: flex;
+		margin-bottom: 2em
+	}
+
+	body.contacto main.contacto section.contacto-telefono>article figure.logo {
+		width: 7.75869rem;
+		opacity: 1;
+		background-image: url(../svg/logo.svg);
+		margin: 0;
+		background-position: 50% 50%;
+		background-size: contain;
+		background-repeat: no-repeat;
+		background-color: transparent
+	}
+
+	body.contacto main.contacto section.contacto-telefono>article figure.logo figcaption {
+		padding: 0;
+		width: 100%
+	}
+
+	body.contacto main.contacto section.contacto-telefono>article:nth-of-type(2n) {
+		margin-left: 3%
+	}
+
+	body.contacto main.contacto section.visitanos {
+		page-break-inside: avoid
+	}
+
+	body.contacto main.contacto section.visitanos>article {
+		display: flex;
+		justify-content: flex-end;
+		align-items: flex-start;
+		align-content: flex-start;
+		flex-wrap: wrap;
+		width: 49%;
+		height: 570px
+	}
+
+	body.contacto main.contacto section.visitanos>article div.fb-page,
+	body.contacto main.contacto section.visitanos>article div.fb_reset,
+	body.contacto main.contacto section.visitanos>article iframe {
+		display: none
+	}
+
+	body.contacto main.contacto section.visitanos>article h4 {
+		width: 100%
+	}
+
+	body.contacto main.contacto section.visitanos>article a.contacto-location-link,
+	body.contacto main.contacto section.visitanos>article a.contacto-location-print {
+		background-image: url(../img/location_portrait.png)
+	}
+
+	body.contacto main.contacto section.visitanos>article a.contacto-facebook-link,
+	body.contacto main.contacto section.visitanos>article a.contacto-facebook-print {
+		background-image: url(../img/facebook_portrait.png)
+	}
+
+	body.contacto main.contacto section.visitanos>article a.contacto-facebook-link,
+	body.contacto main.contacto section.visitanos>article a.contacto-facebook-print,
+	body.contacto main.contacto section.visitanos>article a.contacto-location-link,
+	body.contacto main.contacto section.visitanos>article a.contacto-location-print {
+		display: inline-block;
+		width: 100%;
+		height: 500px;
+		margin: 0;
+		background-position: 50% 50%;
+		background-size: contain;
+		background-repeat: no-repeat;
+		background-color: transparent
+	}
+}
