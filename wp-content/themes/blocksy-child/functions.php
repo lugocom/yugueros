@@ -320,43 +320,91 @@ function mostrar_en_catalogo_shortcode_class( $atts ) {
 // add_shortcode( 'catalogo', 'mostrar_en_catalogo_shortcode' );
 
 function mostrar_en_catalogo_shortcode( $atts ) {
+	static $rendering_ids = array();
+
 	$atts = shortcode_atts( array(
 		'id'    => '',
 		'class' => 'en-catalogo header-a4 footer-a4',
 	), $atts );
 
-	if ( empty( $atts['id'] ) ) return '';
-
-	$post = get_post( $atts['id'] );
-	if ( ! $post ) return '';
-
-	$content = apply_filters( 'the_content', $post->post_content );
-	$content = mb_convert_encoding($content, 'HTML-ENTITIES', 'UTF-8');
-
-	$class = trim( $atts['class'] );
-	$classes_array = explode( ' ', $class );
-
-	libxml_use_internal_errors( true );
-	$dom = new DOMDocument();
-	$dom->loadHTML('<?xml encoding="utf-8"?>' . $content);
-
-	$xpath = new DOMXPath( $dom );
-
-	$xpath_classes = array();
-	foreach ( $classes_array as $c ) {
-		$xpath_classes[] = 'contains(concat(" ", normalize-space(@class), " "), " ' . $c . ' ")';
-	}
-	$xpath_query = '//*[' . implode( ' or ', $xpath_classes ) . ']';
-
-	$nodes = $xpath->query( $xpath_query );
-
-	$output = '';
-	foreach ( $nodes as $node ) {
-		// Extrae el HTML del nodo completo, incluyendo encabezados y toda la estructura interna
-		$output .= $dom->saveHTML($node) . "\n";
+	// El id tiene que ser un entero positivo. get_post() con 0 o vacío devolvería la entrada global.
+	$raw_id = is_scalar( $atts['id'] ) ? trim( (string) $atts['id'] ) : '';
+	$post_id = filter_var( $raw_id, FILTER_VALIDATE_INT, array(
+		'options' => array( 'min_range' => 1 ),
+	) );
+	if ( ! is_int( $post_id ) ) {
+		return '';
 	}
 
-	return $output ?: 'No se han encontrado bloques con la clase indicada.';
+	$post = get_post( $post_id );
+	if ( ! $post ) {
+		return '';
+	}
+
+	// El marcado de catálogo vive en entradas y páginas (article.post / article.page).
+	if ( ! in_array( $post->post_type, array( 'post', 'page' ), true ) ) {
+		return '';
+	}
+
+	// Publicado es visible para cualquier visitante. Borrador, privado, programado
+	// y papelera solo si el usuario puede leer esa entrada.
+	if ( 'publish' !== $post->post_status && ! current_user_can( 'read_post', $post->ID ) ) {
+		return '';
+	}
+
+	if ( post_password_required( $post ) ) {
+		return '';
+	}
+
+	$post_id = (int) $post->ID;
+	$current_id = (int) get_the_ID();
+
+	// Autoinclusión (la entrada en curso) y ciclos indirectos (A incluye B que incluye A).
+	if ( $current_id === $post_id || isset( $rendering_ids[ $post_id ] ) ) {
+		return '';
+	}
+
+	$pushed_ids = array();
+	if ( $current_id > 0 && ! isset( $rendering_ids[ $current_id ] ) ) {
+		$rendering_ids[ $current_id ] = true;
+		$pushed_ids[] = $current_id;
+	}
+	$rendering_ids[ $post_id ] = true;
+	$pushed_ids[] = $post_id;
+
+	try {
+		$content = apply_filters( 'the_content', $post->post_content );
+		$content = mb_convert_encoding($content, 'HTML-ENTITIES', 'UTF-8');
+
+		$class = trim( $atts['class'] );
+		$classes_array = explode( ' ', $class );
+
+		libxml_use_internal_errors( true );
+		$dom = new DOMDocument();
+		$dom->loadHTML('<?xml encoding="utf-8"?>' . $content);
+
+		$xpath = new DOMXPath( $dom );
+
+		$xpath_classes = array();
+		foreach ( $classes_array as $c ) {
+			$xpath_classes[] = 'contains(concat(" ", normalize-space(@class), " "), " ' . $c . ' ")';
+		}
+		$xpath_query = '//*[' . implode( ' or ', $xpath_classes ) . ']';
+
+		$nodes = $xpath->query( $xpath_query );
+
+		$output = '';
+		foreach ( $nodes as $node ) {
+			// Extrae el HTML del nodo completo, incluyendo encabezados y toda la estructura interna
+			$output .= $dom->saveHTML($node) . "\n";
+		}
+
+		return $output ?: 'No se han encontrado bloques con la clase indicada.';
+	} finally {
+		foreach ( $pushed_ids as $rendering_id ) {
+			unset( $rendering_ids[ $rendering_id ] );
+		}
+	}
 }
 add_shortcode( 'catalogo', 'mostrar_en_catalogo_shortcode' );
 
